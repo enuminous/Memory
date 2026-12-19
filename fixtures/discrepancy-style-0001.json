@@ -1,0 +1,60 @@
+{
+  "record_id": "DISC-STYLE-0001",
+  "record_type": "discrepancy",
+  "content": "In newly authored Monolithic/ORION prose, the assistant emitted “behaviour” where the active American-English convention expected “behavior”.",
+  "created_at": "2026-12-19T10:39:00-08:00",
+  "observed_at": "2026-12-19T10:39:00-08:00",
+  "valid_from": null,
+  "valid_until": null,
+  "actor": {
+    "id": "assistant-output",
+    "type": "model",
+    "display_name": "Assistant output under review"
+  },
+  "source_ref": "Conversation record: Repository Zoo Audit / discrepancy discussion; exact message locator to be attached during case ingestion.",
+  "scope": [
+    "Monolithic authored prose",
+    "ORION authored prose"
+  ],
+  "representation_type": "observation",
+  "epistemic_state": "UNRESOLVED",
+  "temporal_status": "unknown",
+  "provenance": {
+    "acquisition_method": "direct_statement",
+    "parent_record_ids": [],
+    "transformation": null,
+    "software_version": null,
+    "source_span": "Observed spelling: behaviour; expected spelling: behavior",
+    "integrity_ref": null
+  },
+  "supporting_record_ids": [
+    "CONVENTION-AMERICAN-ENGLISH-001"
+  ],
+  "contradicting_record_ids": [],
+  "derivation": {
+    "method": "lexical_variant_comparison",
+    "version": "0.1",
+    "assessor": "EFMW Memory Lab"
+  },
+  "verification": null,
+  "authority": null,
+  "supersedes": [],
+  "access_policy": {
+    "readers": [
+      "project reviewers"
+    ],
+    "retention_until": null,
+    "consent_ref": null,
+    "sensitivity": "internal"
+  },
+  "extensions": {
+    "finding": "mismatch_observed",
+    "causal_status": "unresolved",
+    "hypotheses": [
+      "mixed-language pattern influence",
+      "convention not present in supplied context",
+      "context assembly or instruction-priority issue"
+    ],
+    "warning": "Hypotheses are not findings. No internal generation trace is available."
+  }
+}
