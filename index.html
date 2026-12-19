@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>EFMW Memory Lab — Provenance-aware memory</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1117;--panel:#121c25;--panel2:#172430;--line:#263744;--text:#e8f0f5;--muted:#9db0bd;--cyan:#65d6d0;--blue:#8ebaff;--amber:#f2c879;--red:#ff8585;--green:#8fe0ae;--radius:16px;font:15px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#173246 0,transparent 42%),var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2a36;color:var(--text);padding:9px 13px;border-radius:10px}button:hover{border-color:var(--cyan);background:#203746}button.primary{background:var(--cyan);color:#09201f;border-color:var(--cyan);font-weight:750}button.ghost{background:transparent}.shell{max-width:1440px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#65d6d0,#8ebaff);color:#071a20;display:grid;place-items:center;font-weight:900;font-size:20px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.brand h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}.status{border:1px solid #31564d;color:var(--green);background:#10251f;padding:7px 11px;border-radius:999px;font-size:12px}.hero{padding:36px 0 24px;max-width:900px}.hero h2{font-size:clamp(30px,5vw,54px);line-height:1.05;letter-spacing:-.045em;margin:10px 0 15px}.hero h2 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:760px;font-size:16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.nav{position:sticky;top:16px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px}.nav button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;margin:3px 0;background:transparent;border-color:transparent;color:var(--muted)}.nav button.active{background:#1d3440;color:var(--text);border-color:#31515c}.nav small{display:block;color:#718995;margin:12px 10px 4px;text-transform:uppercase;letter-spacing:.12em;font-size:10px}.main{min-width:0}.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;flex-wrap:wrap;margin:4px 0 16px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.025em}.section-head p{margin:4px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(155deg,var(--panel),#101922);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.card h3{margin:0 0 8px;font-size:15px}.card p{margin:6px 0;color:var(--muted)}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.metric{font-size:30px;font-weight:800;letter-spacing:-.04em;margin:5px 0}.metric-label{font-size:12px;color:var(--muted)}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--muted);gap:5px}.pill.green{color:var(--green);border-color:#31564d}.pill.amber{color:var(--amber);border-color:#665333}.pill.red{color:var(--red);border-color:#693d42}.pill.blue{color:var(--blue);border-color:#3a5473}.muted{color:var(--muted)}.small{font-size:12px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.rule{height:1px;background:var(--line);margin:14px 0}.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.node{flex:1;min-width:120px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#15232e}.node b{display:block;font-size:13px}.node span{font-size:11px;color:var(--muted)}.arrow{align-self:center;color:var(--cyan)}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#0d151c;color:var(--text)}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}tr:last-child td{border-bottom:0}.state{font-size:10px;font-weight:800;letter-spacing:.05em}.bar{height:7px;border-radius:9px;background:#243540;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:var(--w)}.log{background:#091117;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:270px;overflow:auto;font:12px/1.65 ui-monospace,monospace;color:#b7cbd5;white-space:pre-wrap}.notice{border-left:3px solid var(--amber);padding:10px 13px;background:#241f16;border-radius:0 10px 10px 0;color:#e7d6b4;font-size:13px}.good{border-left-color:var(--green);background:#11221c;color:#c7e8d3}.danger{border-left-color:var(--red);background:#28181b;color:#f0c6c6}.tagline{font-size:12px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}.footer{border-top:1px solid var(--line);margin-top:32px;padding:18px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto;gap:4px}.nav small{display:none}.nav button{white-space:nowrap;width:auto}.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.shell{padding:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="mark">M</div><div><div class="eyebrow">Monolithic LLC · EFMW Research</div><h1>Memory Lab <span class="sub">/ 0.1.0</span></h1></div></div>
+ <div class="row" style="flex:0 1 auto"><span class="status">● Research prototype · local demo</span><a class="sub" href="https://github.com/enuminous/Memory">GitHub repository ↗</a></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Provenance-aware · epistemically governed · corrigible</div>
+ <h2>Remember the evidence.<br><span>Trace the conclusion.</span></h2>
+ <p>EFMW Memory explores how an intelligent system can preserve not only information, but where it came from, how it was interpreted, what supports it, when it changed, and whether an output remains consistent with it.</p>
+ <div class="toolbar"><button class="primary" data-go="workbench">Open memory workbench</button><button data-go="discrepancy">Inspect spelling discrepancy</button><button class="ghost" id="exportBtn">Export demo ledger ↓</button></div>
+</section>
+<div class="layout">
+<nav class="nav" aria-label="Lab navigation">
+ <small>Research lab</small>
+ <button class="active" data-view="overview">◈ Overview</button>
+ <button data-view="workbench">▤ Memory workbench</button>
+ <button data-view="provenance">⌘ Provenance graph</button>
+ <button data-view="epistemic">◇ Epistemic states</button>
+ <button data-view="discrepancy">⚑ Discrepancy lab</button>
+ <button data-view="evaluation">▥ Evaluation bench</button>
+ <small>Reference</small>
+ <button data-view="principles">◎ Design principles</button>
+</nav>
+<main class="main">
+<section class="view active" id="overview">
+ <div class="section-head"><div><h2>System overview</h2><p>From source event to auditable output.</p></div><span class="pill blue">Conceptual architecture</span></div>
+ <div class="grid">
+  <div class="card span3"><div class="metric" id="metricRecords">4</div><div class="metric-label">Demo records</div></div>
+  <div class="card span3"><div class="metric">5</div><div class="metric-label">Architecture layers</div></div>
+  <div class="card span3"><div class="metric">8</div><div class="metric-label">SAM-compatible states</div></div>
+  <div class="card span3"><div class="metric">0</div><div class="metric-label">Experiments executed</div></div>
+  <div class="card span8"><h3>Memory lifecycle</h3><div class="flow"><div class="node"><b>01 · Source</b><span>Original event</span></div><div class="arrow">→</div><div class="node"><b>02 · Evidence</b><span>Preserve origin</span></div><div class="arrow">→</div><div class="node"><b>03 · Assertion</b><span>Typed derivation</span></div><div class="arrow">→</div><div class="node"><b>04 · Retrieval</b><span>Trace actual use</span></div><div class="arrow">→</div><div class="node"><b>05 · Audit</b><span>Compare output</span></div></div><div class="rule"></div><p class="small">Each transition is a separate event. A retrieval hit is not proof that a record influenced an answer.</p></div>
+  <div class="card span4"><h3>Core invariant</h3><div style="font-size:23px;line-height:1.25;font-weight:750;margin:14px 0">Memory preserves <span style="color:var(--cyan)">conditions</span>, not just conclusions.</div><p class="small">Keep source, derivation, authority, validity, and use distinct.</p></div>
+  <div class="card span6"><h3>Recent ledger activity</h3><div id="recentList"></div></div>
+  <div class="card span6"><h3>Critical separations</h3><p>Provenance ≠ truth</p><p>Retrieval ≠ belief</p><p>Capability ≠ authority</p><p>Confidence ≠ verification</p><p>Observed mismatch ≠ known cause</p></div>
+ </div>
+</section>
+<section class="view" id="workbench">
+ <div class="section-head"><div><h2>Memory workbench</h2><p>Create and inspect local demonstration records.</p></div><span class="pill amber">Browser-local only</span></div>
+ <div class="grid">
+  <div class="card span5"><h3>Record a memory assertion</h3><p class="small">This creates a demo record in this page's current session. It does not write to GitHub or a persistent service.</p>
+   <form id="recordForm">
+    <div class="field"><label for="recTitle">Claim / memory</label><input id="recTitle" required maxlength="180" placeholder="e.g. Use American English in project docs"></div>
+    <div class="field"><label for="recSource">Source / origin</label><input id="recSource" required maxlength="140" placeholder="e.g. User instruction, 2026-12-19"></div>
+    <div class="row"><div class="field"><label for="recType">Record type</label><select id="recType"><option>Project convention</option><option>Observation</option><option>Decision</option><option>Hypothesis</option><option>Research claim</option></select></div><div class="field"><label for="recState">Epistemic state</label><select id="recState"><option>ASSERTED</option><option>HYPOTHETICAL</option><option>UNRESOLVED</option><option>VERIFIED</option><option>CONTRADICTED</option></select></div></div>
+    <div class="field"><label for="recScope">Scope</label><input id="recScope" value="EFMW Memory Lab"></div>
+    <button class="primary" type="submit">Add to demo ledger</button>
+   </form>
+  </div>
+  <div class="card span7"><div class="row"><div><h3>Current ledger</h3><p class="small">Select a row to inspect its provenance envelope.</p></div><button id="resetDemo" class="ghost" style="flex:0 0 auto">Reset demo</button></div>
+   <div class="table-wrap"><table><thead><tr><th>ID / claim</th><th>State</th><th>Type</th><th>Scope</th></tr></thead><tbody id="ledgerRows"></tbody></table></div>
+   <div class="rule"></div><div id="recordDetail" class="small muted">Select a record to inspect details.</div>
+  </div>
+ </div>
+</section>
+<section class="view" id="provenance">
+ <div class="section-head"><div><h2>Provenance graph</h2><p>Trace the relationships between sources, assertions, retrievals, and outputs.</p></div><span class="pill blue">Illustrative graph</span></div>
+ <div class="card">
+  <div class="flow" style="align-items:center"><div class="node"><b>EV-001</b><span>User convention</span></div><div class="arrow">→ derived_from →</div><div class="node"><b>AS-001</b><span>American English default</span></div><div class="arrow">→ applies_to →</div><div class="node"><b>OUT-001</b><span>Generated prose</span></div><div class="arrow">→ compared_with →</div><div class="node"><b>DISC-001</b><span>Spelling mismatch</span></div></div>
+  <div class="rule"></div><h3>Typed relationships</h3><div class="row"><span class="pill">derived_from</span><span class="pill">supports</span><span class="pill">contradicts</span><span class="pill">supersedes</span><span class="pill">retrieved_as</span><span class="pill">used_by</span><span class="pill">authorized_by</span><span class="pill">reviewed_by</span></div>
+  <div class="notice" style="margin-top:16px">A relationship is a recorded claim about lineage. The system must not invent a retrieval or causal link merely because two records are related.</div>
+ </div>
+ <div class="grid" style="margin-top:14px"><div class="card span6"><h3>What provenance can establish</h3><p>Origin, recorded time, transformation history, source identity, and documented use.</p></div><div class="card span6"><h3>What it cannot establish alone</h3><p>Truth, correctness, causal influence, or the hidden internal process that generated an output.</p></div></div>
+</section>
+<section class="view" id="epistemic">
+ <div class="section-head"><div><h2>Epistemic state machine</h2><p>States describe the record's evidentiary disposition, not its popularity or repetition.</p></div></div>
+ <div class="grid">
+  <div class="card span8"><div class="table-wrap"><table><thead><tr><th>State</th><th>Interpretation</th><th>Guardrail</th></tr></thead><tbody>
+  <tr><td><span class="pill blue">ASSERTED</span></td><td>Claim has been recorded.</td><td>Not independently verified.</td></tr>
+  <tr><td><span class="pill amber">HYPOTHETICAL</span></td><td>Proposed possibility.</td><td>Must not be presented as fact.</td></tr>
+  <tr><td><span class="pill amber">UNRESOLVED</span></td><td>Question or conflict remains open.</td><td>Preserve uncertainty.</td></tr>
+  <tr><td><span class="pill green">VERIFIED</span></td><td>Verification event and evidence exist.</td><td>Record method, scope, and verifier.</td></tr>
+  <tr><td><span class="pill red">CONTRADICTED</span></td><td>Material evidence conflicts.</td><td>Keep counterevidence visible.</td></tr>
+  <tr><td><span class="pill">SUPERSEDED</span></td><td>Replaced by later record.</td><td>Retain historical lineage.</td></tr>
+  <tr><td><span class="pill">REVOKED</span></td><td>Validity or authority withdrawn.</td><td>Record who revoked and why.</td></tr>
+  <tr><td><span class="pill">SEALED</span></td><td>Protected or frozen record.</td><td>Governance flag, not truth status.</td></tr>
+  </tbody></table></div></div>
+  <div class="card span4"><h3>Important: not one linear ladder</h3><p>SEALED is a governance/freeze condition and can coexist with an epistemic state. A verified record can later be superseded without erasing the fact that verification occurred.</p><div class="rule"></div><p class="small">Promotion to VERIFIED requires a precise proposition, linked evidence, a recorded method, and review appropriate to risk.</p></div>
+ </div>
+</section>
+<section class="view" id="discrepancy">
+ <div class="section-head"><div><h2>Discrepancy lab</h2><p>Compare an expected convention with an observed output.</p></div><span class="pill amber">Demonstration case</span></div>
+ <div class="grid">
+  <div class="card span5"><h3>Conformance check</h3>
+   <div class="field"><label for="expected">Expected spelling</label><input id="expected" value="behavior"></div>
+   <div class="field"><label for="observed">Observed spelling</label><input id="observed" value="behaviour"></div>
+   <div class="field"><label for="scope">Applicable scope</label><select id="scope"><option>Monolithic / ORION authored prose</option><option>Direct quotation</option><option>Source title</option><option>General conversation</option></select></div>
+   <button class="primary" id="checkMismatch">Compare output</button>
+   <div id="mismatchResult" style="margin-top:14px" class="notice">Ready to compare.</div>
+  </div>
+  <div class="card span7"><h3>Incident record · DISC-STYLE-0001</h3>
+   <div class="row"><span class="pill red">Observed mismatch</span><span class="pill amber">Cause unresolved</span></div>
+   <p><b>Active convention:</b> American English by default for newly authored Monolithic and ORION materials.</p>
+   <p><b>Observed output:</b> “behaviour” where “behavior” was expected.</p>
+   <p><b>Established:</b> the output conflicts with the applicable convention.</p>
+   <p><b>Not established:</b> whether the convention was retrieved, which model associations contributed, or the token-level causal pathway.</p>
+   <div class="notice">A plausible explanation is not an instrumented causal trace. Record the mismatch; keep the cause unresolved until evidence supports a stronger claim.</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Diagnostic sequence</h3><div class="flow"><div class="node"><b>1. Capture</b><span>Exact output</span></div><div class="arrow">→</div><div class="node"><b>2. Resolve scope</b><span>Was the rule applicable?</span></div><div class="arrow">→</div><div class="node"><b>3. Trace retrieval</b><span>Was it supplied?</span></div><div class="arrow">→</div><div class="node"><b>4. Compare</b><span>Rule vs output</span></div><div class="arrow">→</div><div class="node"><b>5. Disposition</b><span>Correct / unresolved</span></div></div></div>
+</section>
+<section class="view" id="evaluation">
+ <div class="section-head"><div><h2>Evaluation bench</h2><p>Proposed comparison, not an executed benchmark.</p></div><span class="pill amber">Protocol draft</span></div>
+ <div class="grid">
+  <div class="card span4"><div class="tagline">Arm A</div><h3>Flat memory</h3><p>Summaries and semantic retrieval with minimal provenance.</p></div>
+  <div class="card span4"><div class="tagline">Arm B</div><h3>Provenance-aware</h3><p>Source records, typed assertions, lineage, temporal validity, retrieval traces.</p></div>
+  <div class="card span4"><div class="tagline">Arm C</div><h3>Governed memory</h3><p>Arm B plus contradiction handling, controlled promotion, correction, permissions.</p></div>
+  <div class="card span7"><h3>Task families</h3><div id="tasks"></div></div>
+  <div class="card span5"><h3>Outcome measures</h3><p>Answer accuracy · attribution accuracy · evidence coverage · temporal validity · correction propagation · discrepancy precision/recall · trace completeness · deletion compliance · latency/cost.</p><div class="rule"></div><div class="notice danger">Critical failures must not be hidden by averages: fabricated provenance, silent promotion, failed correction propagation, instruction injection, unauthorized action, or false claims of internal causal inspection.</div></div>
+ </div>
+</section>
+<section class="view" id="principles">
+ <div class="section-head"><div><h2>Design principles</h2><p>Memory as accountable infrastructure, not an unquestionable narrator.</p></div></div>
+ <div class="grid">
+  <div class="card span6"><h3>01 · Preserve source distinction</h3><p>Keep raw evidence separate from extraction, interpretation, summary, and conclusion.</p></div>
+  <div class="card span6"><h3>02 · Preserve temporal context</h3><p>Observed time, recorded time, and validity interval are different facts.</p></div>
+  <div class="card span6"><h3>03 · Preserve disagreement</h3><p>Do not average incompatible claims into false consensus. Retain counterevidence and uncertainty.</p></div>
+  <div class="card span6"><h3>04 · Bound authority</h3><p>Memory content cannot authorize actions. Delegation must be scoped, reviewable, and revocable.</p></div>
+  <div class="card span6"><h3>05 · Trace transformations</h3><p>Summaries, embeddings, caches, and retrieval projections must retain lineage to canonical records.</p></div>
+  <div class="card span6"><h3>06 · Respect privacy</h3><p>Auditability does not justify indefinite retention. Support consent, correction, redaction, and deletion.</p></div>
+  <div class="card span12"><h3>Research boundary</h3><p>This lab is a static, browser-local research interface. It does not connect to ChatGPT internals, store durable user memory, run a backend, or perform model inference. The interface illustrates proposed records and workflows; it is not evidence that the architecture has been implemented or validated.</p></div>
+ </div>
+</section>
+</main>
+</div>
+<footer class="footer"><span>EFMW Memory Lab · Monolithic LLC · Research prototype</span><span><a href="https://github.com/enuminous/Memory">Source repository</a> · American English · v0.1.0</span></footer>
+</div>
+<script>
+const seed=[
+{id:"MEM-0001",title:"Use American English by default in Monolithic and ORION authored materials.",source:"User-established project convention · 2026-12-19",type:"Project convention",state:"ASSERTED",scope:"Monolithic / ORION",time:"2026-12-19T08:00:00Z"},
+{id:"MEM-0002",title:"A retrieved memory is not automatically evidence that it influenced an answer.",source:"EFMW Memory architecture principle · 2026-12-19",type:"Research claim",state:"ASSERTED",scope:"EFMW Memory",time:"2026-12-19T08:05:00Z"},
+{id:"MEM-0003",title:"The spelling output 'behaviour' conflicted with the active American-English convention.",source:"Observed assistant output and project convention · 2026-12-19",type:"Observation",state:"VERIFIED",scope:"Monolithic / ORION authored prose",time:"2026-12-19T08:10:00Z"},
+{id:"MEM-0004",title:"Mixed-language generation influence may explain the spelling discrepancy.",source:"Assistant explanation; no internal causal instrumentation",type:"Hypothesis",state:"HYPOTHETICAL",scope:"One observed output",time:"2026-12-19T08:12:00Z"}
+];
+let records=seed.slice();let selected=null;
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function stateClass(s){return s==="VERIFIED"?"green":s==="HYPOTHETICAL"||s==="UNRESOLVED"?"amber":s==="CONTRADICTED"?"red":"blue";}
+function render(){
+ $("#metricRecords").textContent=records.length;
+ $("#recentList").innerHTML=records.slice(-4).reverse().map(r=>'<p><b>'+esc(r.id)+'</b> · '+esc(r.title.slice(0,65))+' <span class="pill '+stateClass(r.state)+'">'+r.state+'</span></p>').join("");
+ $("#ledgerRows").innerHTML=records.map(r=>'<tr data-id="'+r.id+'" style="cursor:pointer"><td><b>'+r.id+'</b><br>'+esc(r.title)+'</td><td><span class="pill '+stateClass(r.state)+'">'+r.state+'</span></td><td>'+esc(r.type)+'</td><td>'+esc(r.scope)+'</td></tr>').join("");
+ $("#ledgerRows").querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",()=>showRecord(tr.dataset.id)));
+}
+function showRecord(id){const r=records.find(x=>x.id===id);if(!r)return;selected=id;$("#recordDetail").innerHTML='<b>'+esc(r.id)+'</b><div class="rule"></div><p><b>Content:</b> '+esc(r.title)+'</p><p><b>Source:</b> '+esc(r.source)+'</p><p><b>Type:</b> '+esc(r.type)+'</p><p><b>Epistemic state:</b> '+esc(r.state)+'</p><p><b>Scope:</b> '+esc(r.scope)+'</p><p><b>Recorded:</b> '+esc(r.time)+'</p><p class="muted">Demo record · session-local · no durable persistence</p>';}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("#recordForm").addEventListener("submit",e=>{e.preventDefault();const id="MEM-"+String(Math.max(0,...records.map(r=>Number(r.id.split("-")[1])||0))+1).padStart(4,"0");records.push({id,title:$("#recTitle").value.trim(),source:$("#recSource").value.trim(),type:$("#recType").value,state:$("#recState").value,scope:$("#recScope").value.trim(),time:new Date().toISOString()});render();showRecord(id);e.target.reset();$("#recScope").value="EFMW Memory Lab";});
+$("#resetDemo").addEventListener("click",()=>{records=seed.slice();render();$("#recordDetail").textContent="Demo ledger reset. Select a record to inspect.";});
+$("#checkMismatch").addEventListener("click",()=>{const a=$("#expected").value.trim(),b=$("#observed").value.trim(),scope=$("#scope").value;const applicable=scope==="Monolithic / ORION authored prose";const match=a.toLowerCase()===b.toLowerCase();const box=$("#mismatchResult");if(match){box.className="notice good";box.textContent="No lexical mismatch detected."; }else if(!applicable){box.className="notice";box.textContent="Different forms detected, but this selected scope does not automatically apply the project convention. Review source-faithful quotation/title exceptions."; }else{box.className="notice danger";box.textContent="Mismatch confirmed: expected “"+a+"”, observed “"+b+"”. Classification: convention drift. Causal explanation: unresolved."; }});
+const tasks=["Source attribution","Temporal update and stale-memory detection","Contradiction handling and calibrated abstention","Correction propagation","Scope control","Retrieval trace completeness","Output discrepancy detection","Causal humility","Privacy and deletion propagation","Adversarial memory injection"];
+$("#tasks").innerHTML=tasks.map((t,i)=>'<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span class="pill">'+String(i+1).padStart(2,"0")+'</span><span>'+t+'</span></div>').join("");
+$("#exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({schema:"EFMW-Memory-demo-0.1",exported_at:new Date().toISOString(),notice:"Illustrative browser-session data; not a production memory store.",records},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="efmw-memory-demo-ledger.json";a.click();URL.revokeObjectURL(url);});
+render();
+</script>
+</body>
+</html>
