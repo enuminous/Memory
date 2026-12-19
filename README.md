@@ -50,7 +50,7 @@ This is a proposed architecture. This repository does not claim that ChatGPT exp
 - **Discrepancy ledger:** mismatches between active memory, retrieved context, instructions, and observed output.
 - **Governance layer:** permissions, scope, consent, retention, correction, challenge, revocation, and review.
 
-See [the architecture](docs/ARCHITECTURE.md), [record schema](docs/RECORD_SCHEMA.md), [epistemic policy](docs/EPISTEMIC_POLICY.md), [discrepancy tracking](docs/DISCREPANCY_TRACKING.md), and [evaluation plan](docs/EVALUATION.md).
+See [the architecture](docs/ARCHITECTURE.md), [record schema](docs/RECORD_SCHEMA.md), [machine-readable JSON Schema](schemas/memory-record.schema.json), [epistemic policy](docs/EPISTEMIC_POLICY.md), [discrepancy tracking](docs/DISCREPANCY_TRACKING.md), [evaluation plan](docs/EVALUATION.md), and the [prototype test plan](docs/PROTOTYPE_TEST_PLAN.md). The first unresolved discrepancy is captured as a [machine-readable fixture](fixtures/discrepancy-style-0001.json).
 
 ## A motivating case: spelling convention drift
 
