@@ -84,3 +84,15 @@ Build a minimal, testable prototype that can ingest source events, derive explic
 ## License
 
 No license has been selected in this initial commit. Do not assume permission to reuse or redistribute the repository until a license is added.
+
+## Executable prototype (v0.2)
+
+The repository now includes a dependency-free Python prototype: an append-only event chain, epistemic transition guards, a deterministic convention comparator, a structural JSON record validator, ten unit tests, and a GitHub Actions workflow.
+
+Run locally from the repository root:
+
+```bash
+python scripts/run_tests.py
+```
+
+See [implementation status and limits](docs/IMPLEMENTATION_STATUS.md). The event store is currently in-memory; this is a research prototype, not a production database. The A/B/C comparative experiment remains unrun.
