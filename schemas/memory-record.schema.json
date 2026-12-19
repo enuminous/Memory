@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enuminous/Memory/blob/main/schemas/memory-record.schema.json",
+  "title": "EFMW Memory Record",
+  "description": "Proposed interoperable record envelope. Schema validity does not establish truth or verification.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "record_type",
+    "content",
+    "created_at",
+    "actor",
+    "scope",
+    "provenance",
+    "epistemic_state"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_type": {
+      "enum": [
+        "source_event",
+        "evidence",
+        "assertion",
+        "decision",
+        "action",
+        "retrieval",
+        "output",
+        "discrepancy",
+        "review"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "human",
+            "model",
+            "tool",
+            "organization",
+            "system",
+            "unknown"
+          ]
+        },
+        "display_name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "representation_type": {
+      "enum": [
+        "statement",
+        "observation",
+        "quotation",
+        "extraction",
+        "inference",
+        "hypothesis",
+        "decision",
+        "action",
+        "other"
+      ]
+    },
+    "epistemic_state": {
+      "enum": [
+        "SEALED",
+        "UNRESOLVED",
+        "HYPOTHETICAL",
+        "ASSERTED",
+        "VERIFIED",
+        "CONTRADICTED",
+        "SUPERSEDED",
+        "REVOKED"
+      ]
+    },
+    "temporal_status": {
+      "enum": [
+        "current",
+        "stale",
+        "expired",
+        "unknown"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "acquisition_method",
+        "parent_record_ids"
+      ],
+      "properties": {
+        "acquisition_method": {
+          "enum": [
+            "direct_statement",
+            "upload",
+            "tool_result",
+            "external_publication",
+            "sensor",
+            "derived",
+            "unknown"
+          ]
+        },
+        "parent_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "transformation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "software_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_span": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "integrity_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "supporting_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "contradicting_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "derivation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assessor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verifier": {
+          "type": "string"
+        },
+        "evidence_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "method",
+        "verifier",
+        "evidence_record_ids",
+        "reviewed_at"
+      ],
+      "additionalProperties": false
+    },
+    "authority": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "authorized_by": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorized_by",
+        "basis",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "access_policy": {
+      "type": "object",
+      "properties": {
+        "readers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retention_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "consent_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sensitivity": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "sensitive",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "epistemic_state": {
+            "const": "VERIFIED"
+          }
+        },
+        "required": [
+          "epistemic_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "verification"
+        ],
+        "properties": {
+          "verification": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
